@@ -1,0 +1,138 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main{
+    
+    static Scanner scanner = new Scanner(System.in);
+    static ArrayList<Assignment> assignments = new ArrayList<>();
+
+    public static void addAssignment() {
+        Assignment assignment = new Assignment();
+        System.out.println("Enter assignment name: ");
+        assignment.name = scanner.nextLine();
+        System.out.println("Enter module: ");
+        assignment.module = scanner.nextLine();
+        System.out.println("Enter due date (YYYY-MM-DD): ");
+        assignment.dueDate = scanner.nextLine();
+        assignment.completed = false;
+        assignments.add(assignment);
+    }
+
+    public static void viewAssignments() {
+        if (assignments.isEmpty()) {
+            System.out.println("No assignments found.");
+            return;
+        }
+        for (int i = 0; i < assignments.size(); i++) {
+        Assignment assignment = assignments.get(i);
+
+        System.out.println("===============================");
+        System.out.println((i + 1) + ". " + assignment.name);
+        System.out.println("Module: " + assignment.module);
+        System.out.println("Due Date: " + assignment.dueDate);
+
+        if (assignment.completed) {
+            System.out.println("Status: Completed");
+        } else {
+            System.out.println("Status: Not Completed");
+        }
+
+        System.out.println("===============================");
+        }
+        
+    }
+
+    public static void markCompleted() {
+        if (assignments.isEmpty()) {
+            System.out.println("No assignments to mark as completed.");
+            return;
+        }
+        for (int i = 0; i < assignments.size(); i++) {
+                    System.out.println((i + 1) + ". " + assignments.get(i).name);
+                }
+                System.out.println("Enter assignment number: ");
+                int index = scanner.nextInt();
+                scanner.nextLine();
+                if (index >= 1 && index <= assignments.size()) {
+                    System.out.println("mark the assignment as completed? (yes/no): ");
+                    String response = scanner.nextLine();
+                    if (response.equalsIgnoreCase("yes")){
+                        assignments.get(index - 1).completed = true;
+                        System.out.println("Assignment marked as completed.");
+                    } else {
+                        System.out.println("Assignment not marked as completed.");
+                    }
+                }else {
+                    System.out.println("Invalid assignment number.");
+                }
+    }
+
+    public static void showMenu() {
+        System.out.println("==== Campus Companion ====");
+        System.out.println("1. Add Assignment");
+        System.out.println("2. View Assignments");
+        System.out.println("3. Mark Assignment Completed");
+        System.out.println("4. Delete Assignment");
+        System.out.println("5. Exit");
+        System.out.print("Choice: ");
+    }
+
+    public static void deleteAssignment() {
+        if (assignments.isEmpty()) {
+            System.out.println("No assignments to delete.");
+            return;
+        }
+        for (int i = 0; i < assignments.size(); i++) {
+            System.out.println((i + 1) + ". " + assignments.get(i).name);
+        }
+        System.out.println("Enter assignment number to delete: ");
+        int index = scanner.nextInt();
+        scanner.nextLine();
+        if (index >= 1 && index <= assignments.size()) {
+            System.out.println("Are you sure you want to delete this assignment? (yes/no): ");
+            String response = scanner.nextLine();
+            if (response.equalsIgnoreCase("yes")) {
+                String deletedName = assignments.get(index - 1).name;
+                assignments.remove(index - 1);
+                System.out.println(deletedName + " has been deleted.");
+            } else {
+                String deletedName = assignments.get(index - 1).name;
+                System.out.println(deletedName + " was not deleted.");
+            }
+        }else {
+            System.out.println("Invalid assignment number.");
+        }   
+    }
+        
+
+    public static void main(String[] args) {
+
+        while (true) {
+            showMenu();
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); 
+
+            if (choice == 1) {
+                addAssignment();
+            }else if (choice == 2) {
+                viewAssignments();
+            }else if (choice == 3) {
+                markCompleted();
+            } else if (choice == 4) {
+                deleteAssignment();
+            } else if (choice == 5) {
+                System.out.println("Goodbye!");
+                break;
+            }
+        }
+
+
+                
+
+
+    }
+}
+
+        
+       
