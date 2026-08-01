@@ -73,7 +73,8 @@ public class Main{
         System.out.println("2. View Assignments");
         System.out.println("3. Mark Assignment Completed");
         System.out.println("4. Delete Assignment");
-        System.out.println("5. Exit");
+        System.out.println("5. Edit Assignment");
+        System.out.println("6. Exit");
         System.out.print("Choice: ");
     }
 
@@ -103,7 +104,35 @@ public class Main{
             System.out.println("Invalid assignment number.");
         }   
     }
-        
+      
+    public static void editAssignment() {
+        if (assignments.isEmpty()) {
+            System.out.println("No assignments to edit.");
+            return;
+        }
+        for (int i = 0; i < assignments.size(); i++) {
+            System.out.println((i + 1) + ". " + assignments.get(i).name);
+        }
+        System.out.println("Enter assignment number : ");
+        int index = scanner.nextInt();
+        scanner.nextLine();
+        if (index < 1 || index > assignments.size()) {
+            System.out.println("Invalid assignment number.");
+            return;
+        }
+        System.out.println("Enter new assignment name: ");
+        String newName = scanner.nextLine();
+        System.out.println("Enter new module: ");
+        String newModule = scanner.nextLine();
+        System.out.println("Enter new due date (YYYY-MM-DD): ");
+        String newDueDate = scanner.nextLine();
+
+        Assignment assignment = assignments.get(index - 1);
+        assignment.name = newName;
+        assignment.module = newModule;
+        assignment.dueDate = newDueDate;
+        System.out.println("Assignment updated successfully.");
+    }
 
     public static void main(String[] args) {
 
@@ -122,6 +151,8 @@ public class Main{
             } else if (choice == 4) {
                 deleteAssignment();
             } else if (choice == 5) {
+                editAssignment();    
+            } else if (choice == 6) {
                 System.out.println("Goodbye!");
                 break;
             } else {
