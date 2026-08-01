@@ -56,7 +56,7 @@ public class Main{
                 if (index >= 1 && index <= assignments.size()) {
                     System.out.println("mark the assignment as completed? (yes/no): ");
                     String response = scanner.nextLine();
-                    if (response.equalsIgnoreCase("yes")){
+                    if (response.equalsIgnoreCase("yes")) {
                         assignments.get(index - 1).completed = true;
                         System.out.println("Assignment marked as completed.");
                     } else {
@@ -124,6 +124,8 @@ public class Main{
             } else if (choice == 5) {
                 System.out.println("Goodbye!");
                 break;
+            } else {
+                System.out.println("Invalid choice. ");
             }
         }
 
