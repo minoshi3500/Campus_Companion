@@ -26,18 +26,7 @@ public class Main{
         for (int i = 0; i < assignments.size(); i++) {
         Assignment assignment = assignments.get(i);
 
-        System.out.println("===============================");
-        System.out.println((i + 1) + ". " + assignment.name);
-        System.out.println("Module: " + assignment.module);
-        System.out.println("Due Date: " + assignment.dueDate);
-
-        if (assignment.completed) {
-            System.out.println("Status: Completed");
-        } else {
-            System.out.println("Status: Not Completed");
-        }
-
-        System.out.println("===============================");
+        displayAssignment(assignment, i + 1);
         }
         
     }
@@ -74,7 +63,8 @@ public class Main{
         System.out.println("3. Mark Assignment Completed");
         System.out.println("4. Delete Assignment");
         System.out.println("5. Edit Assignment");
-        System.out.println("6. Exit");
+        System.out.println("6. Search Assignment");
+        System.out.println("7. Exit");
         System.out.print("Choice: ");
     }
 
@@ -134,6 +124,63 @@ public class Main{
         System.out.println("Assignment updated successfully.");
     }
 
+    public static void searchAssignment() {
+        if (assignments.isEmpty()) {
+            System.out.println("No assignments to search.");
+            return;
+        }
+        System.out.println("Search by: ");
+        System.out.println("1. Module");
+        System.out.println("2. Assignment Name");
+        System.out.print("Choice: ");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+        if (choice == 1) {
+            System.out.println("Enter module to search: ");
+            String module = scanner.nextLine();
+            boolean found = false;
+            for (int i = 0; i < assignments.size(); i++) {
+                Assignment assignment = assignments.get(i);
+                if (assignment.module.equalsIgnoreCase(module)) {
+                    found = true;
+                    displayAssignment(assignment, i + 1);
+                }
+            }
+            if (!found) {
+                System.out.println("No assignments found for module: " + module);
+            }
+        } else if (choice == 2) {
+            System.out.println("Enter assignment name to search: ");
+            String name = scanner.nextLine();
+            boolean found = false;
+            for (int i = 0; i < assignments.size(); i++) {
+                Assignment assignment = assignments.get(i);
+                if (assignment.name.equalsIgnoreCase(name)) {
+                    found = true;
+                    displayAssignment(assignment, i + 1);
+                }
+            }
+            if (!found) {
+                System.out.println("No assignments found with name: " + name);
+            }
+        } else {
+            System.out.println("Invalid choice.");
+        }
+    }
+
+    public static void displayAssignment(Assignment assignment, int number) {
+        System.out.println("===============================");
+        System.out.println(number + ". " + assignment.name);
+        System.out.println("Module: " + assignment.module);
+        System.out.println("Due Date: " + assignment.dueDate);
+        if (assignment.completed) {
+            System.out.println("Status: Completed");
+        } else {
+            System.out.println("Status: Not Completed");
+        }
+        System.out.println("===============================");
+    }
+
     public static void main(String[] args) {
 
         while (true) {
@@ -153,6 +200,8 @@ public class Main{
             } else if (choice == 5) {
                 editAssignment();    
             } else if (choice == 6) {
+                searchAssignment(); 
+            } else if (choice == 7) {
                 System.out.println("Goodbye!");
                 break;
             } else {
