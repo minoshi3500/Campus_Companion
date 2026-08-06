@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -16,6 +21,7 @@ public class Main{
         assignment.dueDate = scanner.nextLine();
         assignment.completed = false;
         assignments.add(assignment);
+        saveAssignments();
     }
 
     public static void viewAssignments() {
@@ -47,7 +53,9 @@ public class Main{
                     String response = scanner.nextLine();
                     if (response.equalsIgnoreCase("yes")) {
                         assignments.get(index - 1).completed = true;
+                        saveAssignments();
                         System.out.println("Assignment marked as completed.");
+                        
                     } else {
                         System.out.println("Assignment not marked as completed.");
                     }
@@ -85,6 +93,7 @@ public class Main{
             if (response.equalsIgnoreCase("yes")) {
                 String deletedName = assignments.get(index - 1).name;
                 assignments.remove(index - 1);
+                saveAssignments();
                 System.out.println(deletedName + " has been deleted.");
             } else {
                 String deletedName = assignments.get(index - 1).name;
@@ -121,6 +130,9 @@ public class Main{
         assignment.name = newName;
         assignment.module = newModule;
         assignment.dueDate = newDueDate;
+
+        saveAssignments();
+
         System.out.println("Assignment updated successfully.");
     }
 
@@ -181,7 +193,49 @@ public class Main{
         System.out.println("===============================");
     }
 
+    public static void saveAssignments() {
+
+        try {
+            PrintWriter writer = new PrintWriter(new FileWriter("assignments.txt"));
+            for (int i = 0; i < assignments.size(); i++) {
+            Assignment assignment = assignments.get(i);
+            writer.println(
+                assignment.name + "," + 
+                assignment.module + "," + 
+                assignment.dueDate + "," +
+                assignment.completed
+            );
+        }
+        writer.close();
+
+        } catch (IOException e) {
+            System.out.println("Error saving assignments.");
+        }
+    }
+
+    public static void loadAssignments() {
+        try {
+            File file = new File("assignments.txt");
+            Scanner fileReader = new Scanner(file);
+            while (fileReader.hasNextLine()) {
+                String line = fileReader.nextLine();
+                String[] parts = line.split(",");
+                Assignment assignment = new Assignment();
+                assignment.name = parts[0];
+                assignment.module = parts[1];
+                assignment.dueDate = parts[2];
+                assignment.completed = Boolean.parseBoolean(parts[3]);
+                assignments.add(assignment);
+            }
+            fileReader.close();    
+        } catch (FileNotFoundException e) {
+            System.out.println("No saved assignments found.");
+        }
+    }
+
     public static void main(String[] args) {
+
+        loadAssignments();
 
         while (true) {
             showMenu();
