@@ -12,14 +12,15 @@ public class Main{
     static ArrayList<Assignment> assignments = new ArrayList<>();
 
     public static void addAssignment() {
-        Assignment assignment = new Assignment();
+        
         System.out.println("Enter assignment name: ");
-        assignment.name = scanner.nextLine();
+        String name = scanner.nextLine();
         System.out.println("Enter module: ");
-        assignment.module = scanner.nextLine();
+        String module = scanner.nextLine();
         System.out.println("Enter due date (YYYY-MM-DD): ");
-        assignment.dueDate = scanner.nextLine();
-        assignment.completed = false;
+        String dueDate = scanner.nextLine();
+        boolean completed = false;
+        Assignment assignment = new Assignment(name, module, dueDate, completed);
         assignments.add(assignment);
         saveAssignments();
     }
@@ -30,9 +31,7 @@ public class Main{
             return;
         }
         for (int i = 0; i < assignments.size(); i++) {
-        Assignment assignment = assignments.get(i);
-
-        displayAssignment(assignment, i + 1);
+        displayAssignment(assignments.get(i), i + 1);
         }
         
     }
@@ -43,7 +42,7 @@ public class Main{
             return;
         }
         for (int i = 0; i < assignments.size(); i++) {
-                    System.out.println((i + 1) + ". " + assignments.get(i).name);
+                    System.out.println((i + 1) + ". " + assignments.get(i).getName());
                 }
                 System.out.println("Enter assignment number: ");
                 int index = scanner.nextInt();
@@ -52,7 +51,7 @@ public class Main{
                     System.out.println("mark the assignment as completed? (yes/no): ");
                     String response = scanner.nextLine();
                     if (response.equalsIgnoreCase("yes")) {
-                        assignments.get(index - 1).completed = true;
+                        assignments.get(index - 1).setCompleted(true);
                         saveAssignments();
                         System.out.println("Assignment marked as completed.");
                         
@@ -72,7 +71,8 @@ public class Main{
         System.out.println("4. Delete Assignment");
         System.out.println("5. Edit Assignment");
         System.out.println("6. Search Assignment");
-        System.out.println("7. Exit");
+        System.out.println("7. Statistics");
+        System.out.println("8. Exit");
         System.out.print("Choice: ");
     }
 
@@ -82,7 +82,7 @@ public class Main{
             return;
         }
         for (int i = 0; i < assignments.size(); i++) {
-            System.out.println((i + 1) + ". " + assignments.get(i).name);
+            System.out.println((i + 1) + ". " + assignments.get(i).getName());
         }
         System.out.println("Enter assignment number to delete: ");
         int index = scanner.nextInt();
@@ -91,12 +91,12 @@ public class Main{
             System.out.println("Are you sure you want to delete this assignment? (yes/no): ");
             String response = scanner.nextLine();
             if (response.equalsIgnoreCase("yes")) {
-                String deletedName = assignments.get(index - 1).name;
+                String deletedName = assignments.get(index - 1).getName();
                 assignments.remove(index - 1);
                 saveAssignments();
                 System.out.println(deletedName + " has been deleted.");
             } else {
-                String deletedName = assignments.get(index - 1).name;
+                String deletedName = assignments.get(index - 1).getName();
                 System.out.println(deletedName + " was not deleted.");
             }
         }else {
@@ -110,7 +110,7 @@ public class Main{
             return;
         }
         for (int i = 0; i < assignments.size(); i++) {
-            System.out.println((i + 1) + ". " + assignments.get(i).name);
+            System.out.println((i + 1) + ". " + assignments.get(i).getName());
         }
         System.out.println("Enter assignment number : ");
         int index = scanner.nextInt();
@@ -127,9 +127,9 @@ public class Main{
         String newDueDate = scanner.nextLine();
 
         Assignment assignment = assignments.get(index - 1);
-        assignment.name = newName;
-        assignment.module = newModule;
-        assignment.dueDate = newDueDate;
+        assignment.setName(newName);
+        assignment.setModule(newModule);
+        assignment.setDueDate(newDueDate);
 
         saveAssignments();
 
@@ -153,7 +153,7 @@ public class Main{
             boolean found = false;
             for (int i = 0; i < assignments.size(); i++) {
                 Assignment assignment = assignments.get(i);
-                if (assignment.module.equalsIgnoreCase(module)) {
+                if (assignment.getModule().equalsIgnoreCase(module)) {
                     found = true;
                     displayAssignment(assignment, i + 1);
                 }
@@ -167,7 +167,7 @@ public class Main{
             boolean found = false;
             for (int i = 0; i < assignments.size(); i++) {
                 Assignment assignment = assignments.get(i);
-                if (assignment.name.equalsIgnoreCase(name)) {
+                if (assignment.getName().equalsIgnoreCase(name)) {
                     found = true;
                     displayAssignment(assignment, i + 1);
                 }
@@ -182,10 +182,10 @@ public class Main{
 
     public static void displayAssignment(Assignment assignment, int number) {
         System.out.println("===============================");
-        System.out.println(number + ". " + assignment.name);
-        System.out.println("Module: " + assignment.module);
-        System.out.println("Due Date: " + assignment.dueDate);
-        if (assignment.completed) {
+        System.out.println(number + ". " + assignment.getName());
+        System.out.println("Module: " + assignment.getModule());
+        System.out.println("Due Date: " + assignment.getDueDate());
+        if (assignment.isCompleted()) {
             System.out.println("Status: Completed");
         } else {
             System.out.println("Status: Not Completed");
@@ -200,10 +200,10 @@ public class Main{
             for (int i = 0; i < assignments.size(); i++) {
             Assignment assignment = assignments.get(i);
             writer.println(
-                assignment.name + "," + 
-                assignment.module + "," + 
-                assignment.dueDate + "," +
-                assignment.completed
+                assignment.getName() + "," + 
+                assignment.getModule() + "," + 
+                assignment.getDueDate() + "," +
+                assignment.isCompleted()
             );
         }
         writer.close();
@@ -220,17 +220,40 @@ public class Main{
             while (fileReader.hasNextLine()) {
                 String line = fileReader.nextLine();
                 String[] parts = line.split(",");
-                Assignment assignment = new Assignment();
-                assignment.name = parts[0];
-                assignment.module = parts[1];
-                assignment.dueDate = parts[2];
-                assignment.completed = Boolean.parseBoolean(parts[3]);
+                String name = parts[0];
+                String module = parts[1];
+                String dueDate = parts[2];
+                boolean completed = Boolean.parseBoolean(parts[3]);
+                Assignment assignment = new Assignment(name, module, dueDate, completed);
                 assignments.add(assignment);
             }
             fileReader.close();    
         } catch (FileNotFoundException e) {
             System.out.println("No saved assignments found.");
         }
+    }
+
+    public static void showStatistics() {
+        int total = assignments.size();
+        int completed = 0;
+        for (Assignment assignment : assignments) {
+            if (assignment.isCompleted()) {
+                completed++;
+            }
+        }
+        int pending = total - completed;
+
+        double percentage = 0;
+
+        if(total > 0) {
+            percentage = (completed * 100.0) / total;
+        }
+        System.out.println("==== Statistics ====");
+        System.out.println("Total Assignments: " + total);
+        System.out.println("Completed: " + completed);
+        System.out.println("Pending: " + pending);
+        System.out.printf("Completion : %.2f%%\n" , percentage);
+        System.out.println("=====================");
     }
 
     public static void main(String[] args) {
@@ -255,7 +278,9 @@ public class Main{
                 editAssignment();    
             } else if (choice == 6) {
                 searchAssignment(); 
-            } else if (choice == 7) {
+            }else if (choice == 7) {
+                showStatistics();    
+            } else if (choice == 8) {
                 System.out.println("Goodbye!");
                 break;
             } else {
