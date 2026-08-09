@@ -72,7 +72,8 @@ public class Main{
         System.out.println("5. Edit Assignment");
         System.out.println("6. Search Assignment");
         System.out.println("7. Statistics");
-        System.out.println("8. Exit");
+        System.out.println("8. Sort Assignments");
+        System.out.println("9. Exit");
         System.out.print("Choice: ");
     }
 
@@ -256,6 +257,46 @@ public class Main{
         System.out.println("=====================");
     }
 
+    public static void sortAssignments() {
+        System.out.println("Sort By");
+        System.out.println("1. Assignment Name");
+        System.out.println("2. Due Date");
+        System.out.print("Choice: ");
+
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (choice == 1) {
+            for (int i = 0; i < assignments.size() - 1; i++) {
+                for (int j = 0; j <assignments.size() - i - 1; j++){
+                    if (assignments.get(j).getName().compareToIgnoreCase(assignments.get(j + 1).getName()) > 0) {
+                        Assignment temp = assignments.get(j);
+                        assignments.set(j, assignments.get(j + 1));
+                        assignments.set(j + 1, temp);
+                    }
+                }
+            }
+            System.out.println("Assignments sorted by name.");
+            viewAssignments();
+        }else if (choice == 2) {
+            for (int i = 0; i < assignments.size() - 1; i++) {
+                for (int j = 0; j < assignments.size() - i - 1; j++) {
+                    if (assignments.get(j).getDueDate().compareTo(assignments.get(j + 1).getDueDate()) > 0) {
+                        Assignment temp = assignments.get(j);
+                        assignments.set(j, assignments.get(j + 1));
+                        assignments.set(j + 1, temp);
+                    }
+                }
+            }
+            System.out.println("Assignments sorted by due date.");
+            viewAssignments();
+        }else {
+            System.out.println("Invalid choice.");
+        }
+        saveAssignments();
+        viewAssignments();
+    }
+
     public static void main(String[] args) {
 
         loadAssignments();
@@ -279,8 +320,10 @@ public class Main{
             } else if (choice == 6) {
                 searchAssignment(); 
             }else if (choice == 7) {
-                showStatistics();    
-            } else if (choice == 8) {
+                showStatistics(); 
+            }else if (choice == 8) {
+                sortAssignments();   
+            } else if (choice == 9) {
                 System.out.println("Goodbye!");
                 break;
             } else {
@@ -288,12 +331,7 @@ public class Main{
             }
         }
 
-
-                
-
-
     }
 }
 
         
-       
