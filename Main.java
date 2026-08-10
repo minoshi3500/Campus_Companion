@@ -45,8 +45,7 @@ public class Main{
                     System.out.println((i + 1) + ". " + assignments.get(i).getName());
                 }
                 System.out.println("Enter assignment number: ");
-                int index = scanner.nextInt();
-                scanner.nextLine();
+                int index = getIntInput();
                 if (index >= 1 && index <= assignments.size()) {
                     System.out.println("mark the assignment as completed? (yes/no): ");
                     String response = scanner.nextLine();
@@ -86,8 +85,7 @@ public class Main{
             System.out.println((i + 1) + ". " + assignments.get(i).getName());
         }
         System.out.println("Enter assignment number to delete: ");
-        int index = scanner.nextInt();
-        scanner.nextLine();
+        int index = getIntInput();
         if (index >= 1 && index <= assignments.size()) {
             System.out.println("Are you sure you want to delete this assignment? (yes/no): ");
             String response = scanner.nextLine();
@@ -114,8 +112,7 @@ public class Main{
             System.out.println((i + 1) + ". " + assignments.get(i).getName());
         }
         System.out.println("Enter assignment number : ");
-        int index = scanner.nextInt();
-        scanner.nextLine();
+        int index = getIntInput();
         if (index < 1 || index > assignments.size()) {
             System.out.println("Invalid assignment number.");
             return;
@@ -146,8 +143,7 @@ public class Main{
         System.out.println("1. Module");
         System.out.println("2. Assignment Name");
         System.out.print("Choice: ");
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        int choice = getIntInput();
         if (choice == 1) {
             System.out.println("Enter module to search: ");
             String module = scanner.nextLine();
@@ -263,8 +259,7 @@ public class Main{
         System.out.println("2. Due Date");
         System.out.print("Choice: ");
 
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        int choice = getIntInput();
 
         if (choice == 1) {
             for (int i = 0; i < assignments.size() - 1; i++) {
@@ -277,6 +272,7 @@ public class Main{
                 }
             }
             System.out.println("Assignments sorted by name.");
+            saveAssignments();
             viewAssignments();
         }else if (choice == 2) {
             for (int i = 0; i < assignments.size() - 1; i++) {
@@ -289,12 +285,23 @@ public class Main{
                 }
             }
             System.out.println("Assignments sorted by due date.");
+            saveAssignments();
             viewAssignments();
         }else {
             System.out.println("Invalid choice.");
         }
-        saveAssignments();
-        viewAssignments();
+        
+    }
+
+    public static int getIntInput() {
+        while (!scanner.hasNextInt()) {
+            System.out.println("Please enter a number.");
+            scanner.nextLine();
+        }
+        
+        int value = scanner.nextInt();
+        scanner.nextLine();
+        return value;
     }
 
     public static void main(String[] args) {
@@ -304,8 +311,7 @@ public class Main{
         while (true) {
             showMenu();
 
-            int choice = scanner.nextInt();
-            scanner.nextLine(); 
+            int choice = getIntInput(); 
 
             if (choice == 1) {
                 addAssignment();
